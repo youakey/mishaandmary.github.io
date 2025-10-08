@@ -1,0 +1,75 @@
+:root{
+  --dark:#38332F;
+  --accent:#7D4047;
+  --sand:#B6A697;
+  --cream:#D7CEC5;
+  --light:#DEDEDE;
+  --max-width:1000px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Lato', system-ui, -apple-system, sans-serif;
+  color:var(--dark);
+  background:var(--dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+.site{display:flex;flex-direction:column;align-items:stretch}
+.section{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:48px 20px}
+
+/* Hero */
+.hero-section{color:var(--cream);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.6);transform: translateY(0);transition: transform 0.8s ease;will-change: transform}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(55,48,43,0.35), rgba(55,48,43,0.6))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:20px;font-family:'Playfair Display', serif}
+.hero-content .date{font-size:14px;opacity:0.9}
+.names{font-size:48px;margin:8px 0;letter-spacing:3px}
+.subtitle{margin:0;font-size:14px;color:var(--accent);font-weight:600}
+.scroll-down{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--cream);text-decoration:none;font-size:28px;opacity:0.9;animation: bounce 2.6s infinite}
+@keyframes bounce{0%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}100%{transform:translate(-50%,0)}}
+
+/* Containers */
+.container{max-width:var(--max-width);width:100%;margin:0 auto;background:transparent;padding:20px;border-radius:12px;color:var(--dark)}
+
+/* Invite */
+.invite-section{background:linear-gradient(180deg, rgba(215,206,197,0.1), rgba(215,206,197,0.05))}
+.invite-section h2{font-family:'Playfair Display', serif;font-size:28px;margin-bottom:12px}
+.invite-section p{font-size:16px;line-height:1.5;color:rgba(0,0,0,0.75)}
+
+/* Photo section */
+.photo-section{background:var(--cream);flex-direction:column;gap:18px;padding-top:60px;padding-bottom:60px}
+.photo-wrap{width:90%;max-width:880px;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+.photo-wrap img{width:100%;height:auto;display:block;transform-origin:center}
+
+/* Dress */
+.dress{margin-top:18px;background:transparent;border-radius:10px}
+.dress h3{font-family:'Playfair Display', serif;margin:0 0 8px 0}
+.palette{display:flex;gap:10px;margin-top:12px}
+.palette span{width:44px;height:44px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,0.06)}
+
+/* RSVP */
+.rsvp-section{background:linear-gradient(180deg, rgba(56,51,47,0.02), rgba(56,51,47,0.04))}
+.rsvp-section .container{background:rgba(255,255,255,0.9);box-shadow:0 10px 30px rgba(0,0,0,0.12);padding:28px}
+.rsvp-section h3{font-family:'Playfair Display', serif;margin-top:0}
+.btn{display:inline-block;padding:12px 18px;background:var(--accent);color:white;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.signature{margin-top:12px;color:rgba(0,0,0,0.65)}
+.footer{text-align:center;padding:24px;color:rgba(255,255,255,0.6);background:transparent;border-top:1px solid rgba(255,255,255,0.03)}
+
+/* Animations */
+.animate-up{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.animate-fade{opacity:0;transition:opacity .6s ease}
+.animate-scale{opacity:0;transform:scale(.98);transition:opacity .6s ease, transform .6s ease}
+.in-view{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:720px){
+  .names{font-size:34px}
+  .hero-bg{background-position:40% center}
+  .photo-wrap{width:100%}
+  .container{padding:16px}
+}
